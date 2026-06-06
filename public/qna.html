@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>60분 Q&A 문제 클리닉 · 진행 치트시트</title>
+<style>
+  :root{ --ink:#16181d; --mut:#5b616b; --line:#d7dbe0; --acc:#3b4cca; --dgr:#c23b3b; --gd:#1f7a52; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    color:var(--ink); background:#eceef1; line-height:1.42; font-size:10.5pt;}
+  .page{max-width:210mm; margin:8mm auto; background:#fff; padding:12mm 11mm; box-shadow:0 2px 14px rgba(0,0,0,.12);}
+  h1{font-size:16pt; letter-spacing:-.01em;}
+  .topmeta{color:var(--mut); font-size:9pt; margin-top:1mm;}
+  h2{font-size:11pt; margin:6mm 0 2mm; padding-bottom:1mm; border-bottom:1.5pt solid var(--ink);
+     text-transform:uppercase; letter-spacing:.06em;}
+  h2 .tag{float:right; font-size:8pt; color:var(--mut); font-weight:400; letter-spacing:0; text-transform:none;}
+
+  /* flow timeline */
+  .flow{display:flex; gap:0; margin:2mm 0 1mm; border:1pt solid var(--line); border-radius:2mm; overflow:hidden;}
+  .flow .seg{flex:1; padding:2mm 2.5mm; border-right:1pt solid var(--line); font-size:9pt;}
+  .flow .seg:last-child{border-right:0;}
+  .flow .seg b{display:block; font-size:9.5pt; color:var(--acc);}
+  .flow .seg.wide{flex:2.4; background:#f6f7ff;}
+
+  .say{background:#f4f5f8; border-left:3pt solid var(--acc); padding:2mm 3mm; margin:2mm 0; font-size:9.7pt;}
+  .say b{color:var(--acc);}
+
+  .cols3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; margin-top:1mm;}
+  .pil{border:1pt solid var(--line); border-radius:2mm; padding:2.5mm;}
+  .pil h4{font-size:9.5pt; color:var(--acc); margin-bottom:1mm;}
+  .pil ul{list-style:none; font-size:8.8pt; color:#33363e;}
+  .pil li{margin:.7mm 0; padding-left:2.6mm; position:relative;}
+  .pil li::before{content:'·'; position:absolute; left:.4mm; color:var(--acc); font-weight:800;}
+
+  .scars{display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm;}
+  .scar{border:1pt solid var(--line); border-top:2.5pt solid var(--dgr); border-radius:1.5mm; padding:2.5mm;}
+  .scar h4{font-size:9.3pt; margin-bottom:1mm;}
+  .scar p{font-size:8.7pt; color:#33363e;}
+  .scar .use{font-size:8pt; color:var(--gd); margin-top:1.5mm; font-weight:700;}
+
+  /* problem bank */
+  .bank{column-count:2; column-gap:6mm; margin-top:1mm;}
+  .q{break-inside:avoid; margin-bottom:2.6mm; padding-bottom:2.2mm; border-bottom:.6pt dotted var(--line);}
+  .q .ttl{font-size:9.4pt; font-weight:700;}
+  .q .ttl .n{display:inline-block; min-width:5mm; color:var(--acc); font-weight:800;}
+  .q .ans{font-size:9pt; color:#2b2e36; margin-top:.6mm;}
+  .q .ans b{color:var(--ink); background:linear-gradient(transparent 55%, #fff2a8 55%);}
+  .q .ref{font-size:7.6pt; color:var(--mut); margin-top:.6mm;}
+
+  .wrap-end{margin-top:5mm; border:1pt solid var(--line); border-radius:2mm; padding:3mm; background:#fbfbfd;}
+  .wrap-end b{color:var(--acc);}
+
+  @media print{
+    body{background:#fff; font-size:9.6pt;}
+    .page{box-shadow:none; margin:0; max-width:100%; padding:8mm;}
+    h2{margin-top:4mm;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>60분 Q&A · 문제 클리닉 — 진행 치트시트</h1>
+  <div class="topmeta">개발자 대상 · 현장 문제 → 내 경험으로 즉답 → 토론 → action 1줄. 정답 주는 자리 아님, 같이 푸는 자리.</div>
+
+  <h2>진행 타임박스 <span class="tag">표류 방지: 각 테마 타이머 ON</span></h2>
+  <div class="flow">
+    <div class="seg"><b>0–5′</b> 프레이밍<br>안전한 분위기</div>
+    <div class="seg"><b>5–15′</b> 문제 수집<br>각자 막힌 것 1개</div>
+    <div class="seg"><b>15–20′</b> 클러스터링<br>3–4 테마로 묶기·투표</div>
+    <div class="seg wide"><b>20–55′</b> 테마별 논의 (테마당 8–10′)<br>구체화 → 내 경험 즉답 → 방에 열어 토론 → <b>action 1줄</b></div>
+    <div class="seg"><b>55–60′</b> 랩업<br>공통 패턴 3 + 각자 1개</div>
+  </div>
+  <div class="say"><b>오프닝(그대로):</b> "정답을 드리는 시간이 아니라, 여러분이 지금 막혀 있는 걸 제 경험에 비춰 같이 푸는 시간입니다. 틀린 질문 없어요. 지금 AI 코딩에서 제일 막히는 것 하나씩 꺼내주세요."</div>
+
+  <h2>탄약 ① — "과하게 설계하라"의 3기둥 <span class="tag">깊은 질문 나오면 여기로</span></h2>
+  <div class="cols3">
+    <div class="pil"><h4>1. 아키텍처 (DDD+FC/IS)</h4><ul>
+      <li>도메인 = <b>pure function</b> → LLM drift↓ + unittest 전 케이스</li>
+      <li>BC 격리 = <b>병렬 개발 = 속도</b> (AI 빨라도 직렬이면 병목)</li>
+      <li>스펙 = 모든 결과물의 <b>SSoT</b></li>
+    </ul></div>
+    <div class="pil"><h4>2. Lint + hook (집행)</h4><ul>
+      <li>layer·BC leak 차단</li>
+      <li>cyclomatic 등 비효율 차단</li>
+      <li>도메인 건드렸는데 <b>스펙 안 고치면 빌드 깸</b></li>
+      <li>사람엔 과하지만 LLM엔 일관성의 유일한 길</li>
+    </ul></div>
+    <div class="pil"><h4>3. 테스트 피라미드 6단</h4><ul>
+      <li>격리 도메인 unittest</li>
+      <li>stub integration (빠름)</li>
+      <li>full integration <i>CI</i></li>
+      <li>FE UI smoke</li>
+      <li>fake server e2e</li>
+      <li>full e2e: 시나리오+PM AC+예외 <i>CI</i></li>
+    </ul></div>
+  </div>
+
+  <h2>탄약 ② — 실패담 3개 (즉답에 끼워넣기)</h2>
+  <div class="scars">
+    <div class="scar"><h4>A. green은 거짓말</h4>
+      <p>AI가 짠 e2e가 fake(통과하지만 검증 0). stage happy-path QA에서 평범한 기능이 터짐.</p>
+      <div class="use">→ Q2·Q3 답에</div></div>
+    <div class="scar"><h4>B. 각자 green인데 통합 깨짐</h4>
+      <p>FE/BE 따로 → 필드·타입·null·에러코드 전부 어긋남. 단위테스트 다 green인데 통합 망가져 딜레이.</p>
+      <div class="use">→ Q4 답에</div></div>
+    <div class="scar"><h4>C. AI는 빠른데 병목</h4>
+      <p>코드 쏟아지니 멀쩡했던 아키텍처가 병목. 핵심 로직 의존성 껴서 e2e만 믿어 불안.</p>
+      <div class="use">→ Q1·Q8·Q11 답에</div></div>
+  </div>
+
+  <h2>예상 문제 12 → 즉답 <span class="tag">[ ]=연결할 탄약</span></h2>
+  <div class="bank">
+    <div class="q"><div class="ttl"><span class="n">1</span>레거시에 어떻게 적용? 숨은 의존성을 AI가 건드린다</div>
+      <div class="ans"><b>BC로 경계 긋고 write-scope를 가둔다.</b> AI가 만질 표면을 좁힌다. 레거시일수록 과하게 설계. 현 동작은 characterization test/e2e로 박제.</div>
+      <div class="ref">[기둥1 · 스카C]</div></div>
+
+    <div class="q"><div class="ttl"><span class="n">2</span>LLM 리뷰를 어떻게 믿나?</div>
+      <div class="ans">dev/review 모델 분리. <b>신뢰 단위는 코드 라인이 아니라 스펙↔테스트 gap.</b> 사람은 경계·계약·마이그레이션·보안만 본다.</div>
+      <div class="ref">[스카A]</div></div>
+
+    <div class="q"><div class="ttl"><span class="n">3</span>테스트 green인데 틀리면?</div>
+      <div class="ans"><b>관측 가능한 모든 시나리오를 e2e로, gap 0.</b> AI가 짠 테스트는 fake일 수 있다 → 시나리오·AC는 사람이 정의한다.</div>
+      <div class="ref">[스카A · 기둥3]</div></div>
+
+    <div class="q"><div class="ttl"><span class="n">4</span>FE/BE 통합에서 LLM drift</div>
+      <div class="ans"><b>contract-first.</b> 계약부터 합의하고 양쪽 구현. 사람이 짤 때도 같은 원리.</div>
+      <div class="ref">[스카B]</div></div>
+
+    <div class="q"><div class="ttl"><span class="n">5</span>팀 도입 저항 (시니어 불신 / 주니어 의존)</div>
+      <div class="ans">말 말고 <b>더미 MVP로 보여준다.</b> 주니어는 모호함 제거(스펙·아키텍처 사고)를 훈련 — 타이핑이 아니라.</div></div>
+
+    <div class="q"><div class="ttl"><span class="n">6</span>토큰/구독 비용이 정당화되나?</div>
+      <div class="ans"><b>"의도한 거 아닌데" 재작업 비용과 비교하라.</b> 더미 MVP가 없애는 합의 비용이 토큰비보다 훨씬 크다.</div></div>
+
+    <div class="q"><div class="ttl"><span class="n">7</span>보안/기밀 — 회사 코드를 LLM에?</div>
+      <div class="ans"><b>정책 먼저.</b> 무엇을 컨텍스트에 넣고 뺄지 경계를 정한다. (우리 팀 실제 기준 공유)</div></div>
+
+    <div class="q"><div class="ttl"><span class="n">8</span>컨텍스트 한계 — 큰 변경 일관성 깨짐</div>
+      <div class="ans"><b>BC 단위로 쪼개면 컨텍스트도 BC 안으로 제한된다.</b> 과한 설계 = 컨텍스트 관리.</div>
+      <div class="ref">[기둥1 · 스카C]</div></div>
+
+    <div class="q"><div class="ttl"><span class="n">9</span>언제 AI를 쓰지 말아야 하나?</div>
+      <div class="ans">경계 불명확 / 진짜 새 아키텍처 결정 / 한번 틀리면 비싼 마이그레이션. <b>사람이 모호함을 먼저 지운 뒤 AI.</b></div></div>
+
+    <div class="q"><div class="ttl"><span class="n">10</span>생산성이 진짜 늘었나? 측정?</div>
+      <div class="ans">리드타임·재작업률·의도 불일치 빈도로 본다. <b>숫자 있으면 정직하게, 없으면 없다고.</b></div></div>
+
+    <div class="q"><div class="ttl"><span class="n">11</span>lint 과하게 = 마찰 아닌가?</div>
+      <div class="ans"><b>AI가 lint를 다 맞춰주니 사람 마찰은 오히려 준다.</b> layer/BC leak·cyc·"도메인 건드렸는데 스펙 안 고침"까지 빌드 깸.</div>
+      <div class="ref">[기둥2]</div></div>
+
+    <div class="q"><div class="ttl"><span class="n">12</span>우리 스택/도메인에도 되나?</div>
+      <div class="ans"><b>원칙(모호함 제거·write-scope 격리·계약 우선)은 이식 가능.</b> 도구(DDD)는 선택지일 뿐.</div></div>
+  </div>
+
+  <div class="wrap-end">
+    <b>랩업(55–60′):</b> 오늘 나온 문제를 관통하는 공통 패턴 3개를 내가 짚는다(보통: ① green ≠ correct ② 사람은 코드가 아니라 시나리오·계약·구조를 책임진다 ③ AI 시대엔 과한 규율이 일관성의 수단). → 각자 <b>월요일에 시도할 것 1개</b>씩 말하고 끝.
+  </div>
+
+</div>
+</body>
+</html>
